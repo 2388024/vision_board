@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-transforming,
+body.is-transforming * {
+  user-select: none !important;
+}
+
+@layer utilities {
+  .hover-soft {
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .hover-soft:hover {
+    background-color: color-mix(in srgb, var(--ui-fg) 7%, transparent);
+  }
+  .bg-soft {
+    background-color: color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  }
+  .drop-tint {
+    background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  .animate-pop {
+    animation: pop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .animate-eq {
+    animation: eq 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+/* keep translate-x centering on toast/popovers that use -translate-x-1/2 */
+.-translate-x-1\/2.animate-pop {
+  animation-name: pop-centered;
+}
+@keyframes pop-centered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.97);
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    height: 25%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+/* range slider */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--fill), color-mix(in srgb, var(--ui-fg) 14%, transparent) var(--fill));
+  outline: none;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
+/* number input inside midnight toolbar etc. */
+.theme-dark input[type='number'] {
+  color-scheme: dark;
+}
