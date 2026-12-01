@@ -1,5 +1,7 @@
 # Vision Board
 
+**Live:** https://2388024.github.io/vision_board/
+
 A minimalist, scrapbook-style vision board built with React, TypeScript and Tailwind CSS.
 
 ```bash
